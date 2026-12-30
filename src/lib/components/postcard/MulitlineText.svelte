@@ -10,10 +10,9 @@
   export let fontStyle = "";
   export let fontFill = "#292929";
 
-  import { onMount, afterUpdate } from "svelte";
+  import { onMount } from "svelte";
 
   let lines = [];
-  let canvas;
   let context;
 
   const wrapText = () => {
@@ -52,11 +51,7 @@
   };
 
   onMount(() => {
-    context = canvas.getContext("2d");
-    wrapText();
-  });
-
-  afterUpdate(() => {
+    context = document.createElement("canvas").getContext("2d");
     wrapText();
   });
 </script>
@@ -77,4 +72,3 @@
     >
   {/each}
 </text>
-<canvas bind:this={canvas} style="display: none;" />
