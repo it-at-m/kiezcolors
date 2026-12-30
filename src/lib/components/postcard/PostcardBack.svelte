@@ -1,5 +1,5 @@
 <script>
-  import { categories, dimensions } from "$lib/stores.js";
+  import { categories, circleRadius, dimensions } from "$lib/stores.js";
   import LogoCityLab from "$lib/components/logos/LogoCityLab.svelte";
   import LogoODIS from "$lib/components/logos/LogoODIS.svelte";
   import LogoTSB from "$lib/components/logos/LogoTSB.svelte";
@@ -71,7 +71,7 @@
 
     <g transform="translate(15,310)">
       <MulitlineText
-        text="Du siehst die Flächenverteilung in einem 1000 Meter Radius.
+        text="Du siehst die Flächenverteilung in einem {$circleRadius} Meter Radius.
         Möglich gemacht durch offene Verwaltungsdaten des Liegenschaftskatasters (ALKIS) aus dem Geoportal Berlin. <3"
         x="10"
         y="30"

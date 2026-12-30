@@ -30,6 +30,7 @@
 
   let map;
   let basemapIsShow = false;
+  let countPending = false;
 
   function setShowBasemap(show) {
     if (!map) return;
@@ -58,40 +59,54 @@
 
   $: setScrollZoom($isMobile);
 
-  const drawAndCount = function (map) {
-    if (!map || !map.getLayer("landuse")) return;
-    const mC = map.getCenter().toArray();
-    $mapCenter = [mC[0].toFixed(3), mC[1].toFixed(3)];
-
-    const canvas = document.getElementById("myCanvas");
-
-    let carCountingEnabled = map.getZoom() >= 10;
-    $circleRadius = getMaxCircleRadius(map);
-
-    let circleGeom = getCircleGeom(map, {
+  function getVisibleCircle() {
+    if (map.getZoom() < 10) return null;
+    const circleGeom = getCircleGeom(map, {
       radius: $circleRadius,
       steps: 30,
     });
+    return checkCirleFits(map, circleGeom) ? circleGeom : null;
+  }
 
-    let circleFits = checkCirleFits(map, circleGeom);
-    if (!circleFits || !carCountingEnabled) {
+  function drawCircle() {
+    const canvas = document.getElementById("myCanvas");
+    $circleRadius = getMaxCircleRadius(map);
+
+    if (getVisibleCircle()) {
+      drawCanvasCirlce(map, canvas, $circleRadius);
+    } else {
       const { width, height } = map.getContainer().getBoundingClientRect();
-      const ctx = canvas.getContext("2d");
       canvas.width = width;
       canvas.height = height;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      return;
     }
+  }
 
-    const { sizes, sumSizes } = getLanduseSizes(map, circleGeom, landuses);
+  function countLanduse() {
+    const circleGeom = getVisibleCircle();
+    if (!circleGeom) return;
+
+    const [lng, lat] = map.getCenter().toArray();
+    $mapCenter = [lng.toFixed(3), lat.toFixed(3)];
+
+    const { sizes, sumSizes } = getLanduseSizes(
+      map.queryRenderedFeatures({ layers: ["landuse"] }),
+      circleGeom,
+      landuses,
+    );
     $areaSizes = sizes;
     $totalSize = sumSizes;
     $locationText = "Lat " + $mapCenter[1] + " N, Lng " + $mapCenter[0] + " E";
     if ($useLocationAsText) {
       $textVis = $locationText;
     }
-    drawCanvasCirlce(map, canvas, $circleRadius);
-  };
+  }
+
+  function drawAndCount(map) {
+    if (!map || !map.getLayer("landuse")) return;
+    drawCircle();
+    countPending = true;
+    map.triggerRepaint();
+  }
 
   onMount(() => {
     map = new maplibregl.Map({
@@ -112,6 +127,13 @@
 
     map.on("load", function () {
       drawAndCount(map);
+
+      // The landuse can only be counted once all visible tiles are loaded.
+      map.on("idle", function () {
+        if (!countPending) return;
+        countPending = false;
+        countLanduse();
+      });
 
       map.on("movestart", function () {
         basemapIsShow = $showBasemap;

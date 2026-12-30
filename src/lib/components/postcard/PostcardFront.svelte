@@ -114,7 +114,7 @@ https://observablehq.com/@d3/treemap
 
     let cell = $svg
       .selectAll("g")
-      .data(root.leaves())
+      .data(data.children.length ? root.leaves() : [])
       .enter()
       .append("g")
       .attr("transform", function (d) {
