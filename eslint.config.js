@@ -4,7 +4,7 @@ import svelte from "eslint-plugin-svelte";
 import globals from "globals";
 
 export default [
-  { ignores: [".svelte-kit/", "build/"] },
+  { ignores: [".netlify/", ".svelte-kit/", "build/"] },
   js.configs.recommended,
   ...svelte.configs.recommended,
   prettier,
