@@ -1,5 +1,5 @@
 <script>
-  import { categories, dimensions, lang, isMobile } from "$lib/stores.js";
+  import { categories, lang, isMobile } from "$lib/stores.js";
 </script>
 
 <div
@@ -9,7 +9,7 @@
   class:bottom-4={!$isMobile}
   class:my-8={$isMobile}
 >
-  {#each Object.values(categories) as { color, name, name_en }, i}
+  {#each Object.values(categories) as { color, name, name_en } (name)}
     <div class="inline-block align-middle">
       <div
         class="w-4 h-4 rounded-full ml-2 inline-block"

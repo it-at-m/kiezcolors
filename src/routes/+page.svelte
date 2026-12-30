@@ -8,14 +8,7 @@
   import PrintAndDownload from "$lib/components/PrintAndDownload.svelte";
   import Footer from "$lib/components/Footer.svelte";
 
-  import {
-    dimensions,
-    lang,
-    showBack,
-    isMobile,
-    screenWidth,
-    printBackUI,
-  } from "$lib/stores.js";
+  import { lang, isMobile, screenWidth, printBackUI } from "$lib/stores.js";
 
   let innerWidth = 0;
   let innerHeight = 0;

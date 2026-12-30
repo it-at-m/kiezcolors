@@ -198,7 +198,7 @@ export default function () {
   berlin.features.forEach((feature) => {
     if (feature.geometry.type === "Polygon") {
       feature.geometry.coordinates = feature.geometry.coordinates.map((ring) =>
-        ring.slice().reverse()
+        ring.slice().reverse(),
       );
     }
   });
@@ -208,7 +208,7 @@ export default function () {
 
     if (windowSize < 1 || windowSize > coords.length) {
       throw new Error(
-        "Invalid windowSize: must be between 1 and the number of coordinates."
+        "Invalid windowSize: must be between 1 and the number of coordinates.",
       );
     }
 

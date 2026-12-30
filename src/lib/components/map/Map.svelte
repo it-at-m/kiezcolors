@@ -16,7 +16,6 @@
     areaSizes,
     landuses,
     circleRadius,
-    dimensions,
     totalSize,
     mapCenter,
     showBasemap,
@@ -39,7 +38,6 @@
 
   function setBounds(b) {
     if (!b || !map) return;
-    console.log(b);
     map.setCenter(b);
   }
 
@@ -62,11 +60,6 @@
 
   const drawAndCount = function (map) {
     if (!map || !map.getLayer("landuse")) return;
-    // if (!map.loaded()) {
-    //   setTimeout(() => {
-    //     drawAndCount(map);
-    //   }, 1000);
-    // }
     const mC = map.getCenter().toArray();
     $mapCenter = [mC[0].toFixed(3), mC[1].toFixed(3)];
 
@@ -90,8 +83,6 @@
       return;
     }
 
-    // intersectsGrid = circleIntersectsGrid(map, circleGeom);
-
     const { sizes, sumSizes } = getLanduseSizes(map, circleGeom, landuses);
     $areaSizes = sizes;
     $totalSize = sumSizes;
@@ -104,7 +95,7 @@
 
   onMount(() => {
     map = new maplibregl.Map({
-      container: "map", // container id
+      container: "map",
       style: mapStyle(window.location.origin + window.location.pathname),
       maxBounds: [
         [13.046434258466917, 52.30190843622876],
@@ -112,7 +103,6 @@
       ],
       dragRotate: false,
       attributionControl: false,
-      // bounds: [13.3682291, 52.4827923, 13.4914434, 52.5310256],
       hash: true,
       minZoom: 10,
       maxZoom: 14,
@@ -123,17 +113,17 @@
     map.on("load", function () {
       drawAndCount(map);
 
-      map.on("movestart", function (e) {
+      map.on("movestart", function () {
         basemapIsShow = $showBasemap;
       });
 
-      map.on("move", function (e) {
+      map.on("move", function () {
         setTimeout(() => {
           $showBasemap = true;
         }, 100);
       });
 
-      map.on("moveend", function (e) {
+      map.on("moveend", function () {
         setTimeout(() => {
           drawAndCount(map);
           if (!basemapIsShow) {
@@ -142,7 +132,7 @@
         }, 100);
       });
 
-      map.on("zoomend", function (e) {
+      map.on("zoomend", function () {
         setTimeout(() => {
           drawAndCount(map);
         }, 100);

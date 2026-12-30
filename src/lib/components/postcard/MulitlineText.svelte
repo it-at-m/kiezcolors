@@ -1,4 +1,3 @@
-<!-- WrappedText.svelte -->
 <script>
   export let text = "";
   export let x = 0;
@@ -64,11 +63,12 @@
   font-style={fontStyle}
   fill={fontFill}
 >
-  {#each lines as line, i}
+  {#each lines as line, i (i)}
     <tspan
       {x}
       dy={i === 0 ? 0 : (line.extraSpace ? 2 : 1) * lineHeight * fontSize}
-      >{line.text}</tspan
     >
+      {line.text}
+    </tspan>
   {/each}
 </text>
