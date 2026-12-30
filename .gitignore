@@ -1,6 +1,10 @@
 # svelte stuff
 .svelte-kit
 build/
+.netlify/
+
+# macOS
+.DS_Store
 
 # Logs
 logs
