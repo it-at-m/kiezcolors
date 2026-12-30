@@ -1,4 +1,4 @@
-export default function (font) {
+export default function () {
   return `@font-face {
     font-family: "IBM Plex Sans Text";
     /* Add other properties here, as needed. For example: */

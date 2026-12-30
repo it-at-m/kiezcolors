@@ -5,18 +5,14 @@ https://github.com/d3/d3-hierarchy
 https://observablehq.com/@d3/treemap
  -->
 <script>
-  import { onMount } from "svelte";
   import * as d3 from "d3";
-  import textures from "textures";
   import chroma from "chroma-js";
   import {
     areaSizes,
-    landuses,
     categories,
     dimensions,
     svg,
     textVis,
-    useLocationAsText,
     lang,
     isMobile,
     screenWidth,
@@ -52,7 +48,6 @@ https://observablehq.com/@d3/treemap
       // ignore small parts
       if (Math.round(size[keyCategories].p) < 1) {
         return;
-      } else {
       }
       child.children.push({
         name: keyCategories,
@@ -88,14 +83,9 @@ https://observablehq.com/@d3/treemap
   function redraw(data) {
     if ($svg) {
       $svg.remove();
-      // updateData(data);
-      // return;
     }
-    // if (!svg) {
-
     const t = d3.transition().duration(1000);
 
-    // svg = d3.select(vis);
     $svg = d3
       .select(visWrapper)
       .append("svg")
@@ -148,9 +138,6 @@ https://observablehq.com/@d3/treemap
 
     cell
       .append("rect")
-      .attr("id", function (d) {
-        // return d.data.id;
-      })
       .attr("width", function (d) {
         return d.x1 - d.x0;
       })
@@ -219,7 +206,6 @@ https://observablehq.com/@d3/treemap
       .attr("stroke", "#2f2fa2")
       .attr("fill", "none")
       .attr("stroke-width", 1);
-    // .attr("stroke-opacity", 0.15);
 
     // Render the circle
     const radiusInDegrees = $circleRadius / 111320; // 1 degree ≈ 111,320 meters
@@ -231,74 +217,12 @@ https://observablehq.com/@d3/treemap
       .attr("fill", "none")
       .attr("stroke", "#2f2fa2")
       .attr("stroke-width", 2);
-    // .attr("stroke-opacity", 0.15);
 
     map.attr(
       "transform",
-      `translate(${width - mapWidth - 10},${height - mapHeight - 5})`
+      `translate(${width - mapWidth - 10},${height - mapHeight - 5})`,
     );
   }
-
-  function updateData(newData) {
-    const root = d3.hierarchy(newData);
-    treemap(root.sum(sumByCount));
-
-    const cells = $svg.selectAll("g").data(root.leaves());
-
-    // Exit old elements not present in the new data
-    cells.exit().transition().duration(1000).style("opacity", 0).remove();
-
-    // Update existing elements
-    cells
-      .transition()
-      .duration(1000)
-      .attr("transform", function (d) {
-        return "translate(" + d.x0 + "," + d.y0 + ")";
-      });
-
-    cells
-      .select("rect")
-      .transition()
-      .duration(1000)
-      .attr("width", function (d) {
-        return d.x1 - d.x0;
-      })
-      .attr("height", function (d) {
-        return d.y1 - d.y0;
-      })
-      .attr("fill", function (d) {
-        return d.data.color;
-      });
-
-    // Enter new elements present in the new data
-    const newCells = cells
-      .enter()
-      .append("g")
-      .attr("transform", function (d) {
-        return "translate(" + d.x0 + "," + d.y0 + ")";
-      });
-
-    newCells
-      .append("rect")
-      .attr("width", function (d) {
-        return d.x1 - d.x0;
-      })
-      .attr("height", function (d) {
-        return d.y1 - d.y0;
-      })
-      .attr("fill", function (d) {
-        return d.data.color;
-      })
-      .style("opacity", 0)
-      .transition()
-      .duration(1000)
-      .style("opacity", 1);
-  }
-
-  //  style={$screenWidth <= 444 ? `transform:scale(${$screenWidth / 444})` : ""}
-  //  padding-left: ${
-  // (444 / $screenWidth) * 50
-  //   }px
 </script>
 
 <div
@@ -333,10 +257,11 @@ https://observablehq.com/@d3/treemap
     style={$isMobile
       ? `display:none`
       : "position: absolute; z-index: 1000; right: 12px; bottom: 65px;"}
-    ><path
-      d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001"
-    /></svg
   >
+    <path
+      d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001"
+    />
+  </svg>
 </div>
 
 <style>

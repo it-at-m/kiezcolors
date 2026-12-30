@@ -1,5 +1,4 @@
 <script>
-  // https://github.com/rob-balfre/svelte-select/tree/feature/v5
   import Select from "svelte-select";
 
   import loadOptions from "./requestAddress.js";

@@ -37,10 +37,10 @@
         class="underline"
         target="_blank"
         rel="noreferrer"
-        href="https://www.berlin.de/sen/sbw/">SenSBW</a
+        href="https://www.berlin.de/sen/sbw/"
       >
-      <!-- ,
-      {$lang === "en" ? "published under:" : "veröffentlicht unter"} -->
+        SenSBW
+      </a>
       |
       <a
         class="underline"
@@ -63,12 +63,8 @@
       style="padding:10px"
       href="https://citylab-berlin.org/de/start/"
     >
-      <img
-        width="200"
-        alt="citylab-logo"
-        src="./img/logo-citylab-berlin.svg"
-      /></a
-    >
+      <img width="200" alt="citylab-logo" src="./img/logo-citylab-berlin.svg" />
+    </a>
   </div>
 
   <div
@@ -79,22 +75,24 @@
       class="basis-2/4"
       style="padding:10px"
       href="https://www.technologiestiftung-berlin.de/"
-      ><img
+    >
+      <img
         width="150"
         alt="technologiestiftung-logo"
         src="./img/logo-tsb.svg"
-      /></a
-    >
+      />
+    </a>
     <a
       class="basis-2/4"
       style="padding:10px"
       href="https://www.berlin.de/rbmskzl/"
-      ><img
+    >
+      <img
         width="100"
         alt="seninnds-logo"
         src="./img/B_RBm_Skzl_Logo_DE_V_PT_RGB.svg"
-      /></a
-    >
+      />
+    </a>
   </div>
 
   <div class="w-full text-center text-gray-400 mt-4">
