@@ -1,26 +1,41 @@
-import intersect from "@turf/intersect";
 import area from "@turf/area";
+import bboxPolygon from "@turf/bbox-polygon";
+import intersect from "@turf/intersect";
+import getTileBounds from "./getTileBounds.js";
 
-export default function (map, circleGeom, landuses) {
-  let sizes = {};
+export default function (features, circleGeom, landuses) {
+  const circleByTile = {};
+  const sizes = {};
   let sumSizes = 0;
-  const landuse = map.queryRenderedFeatures({ layers: ["landuse"] });
-  landuse.forEach(function (feature) {
-    const intersection = intersect(circleGeom, feature.geometry);
-    if (intersection) {
-      const size = area(intersection);
-      const category = landuses[feature.properties.bezeich].category;
-      if (!sizes[category]) {
-        sizes[category] = {};
-        sizes[category].m = size;
-      } else {
-        sizes[category].m += size;
-      }
-      sumSizes += size;
+
+  features.forEach(function (feature) {
+    // Tiles overlap at their edges, so each feature only counts within its own tile.
+    const { _x: x, _y: y, _z: z } = feature;
+    const tile = `${z}/${x}/${y}`;
+    if (!(tile in circleByTile)) {
+      circleByTile[tile] = intersect(
+        circleGeom,
+        bboxPolygon(getTileBounds(x, y, z)),
+      );
     }
+    if (!circleByTile[tile]) return;
+
+    const intersection = intersect(circleByTile[tile], feature.geometry);
+    if (!intersection) return;
+
+    const { bezeich } = feature.properties;
+    if (!landuses[bezeich]) {
+      console.warn(`Unknown landuse "${bezeich}" is counted as "other"`);
+    }
+    const category = landuses[bezeich]?.category ?? "other";
+    const size = area(intersection);
+    sizes[category] ??= { m: 0 };
+    sizes[category].m += size;
+    sumSizes += size;
   });
-  Object.keys(sizes).forEach(function (key) {
-    sizes[key].p = (sizes[key].m / sumSizes) * 100;
+
+  Object.values(sizes).forEach(function (size) {
+    size.p = (size.m / sumSizes) * 100;
   });
 
   return { sizes, sumSizes };

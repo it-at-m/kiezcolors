@@ -1,7 +1,7 @@
 import { writable } from "svelte/store";
 
 export let areaSizes = writable();
-export let circleRadius = writable();
+export let circleRadius = writable(1000);
 export let dimensions = writable([210 * 3, 148 * 3]);
 export let svg = writable();
 export let svgBack = writable();

@@ -14,7 +14,7 @@
   let lines = [];
   let context;
 
-  const wrapText = () => {
+  const wrapText = (text) => {
     lines = [];
 
     context.font = `${fontSize}px ${fontFamily}`;
@@ -51,8 +51,9 @@
 
   onMount(() => {
     context = document.createElement("canvas").getContext("2d");
-    wrapText();
   });
+
+  $: if (context) wrapText(text);
 </script>
 
 <text

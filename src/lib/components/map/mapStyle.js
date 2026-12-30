@@ -51,7 +51,7 @@ export default function (location) {
             "match",
             ["string", ["get", "bezeich"]],
             ...landuseColors,
-            "#fff",
+            categories.other.color,
           ],
         },
       },
