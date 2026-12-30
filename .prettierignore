@@ -1,0 +1,9 @@
+.netlify/
+build/
+.svelte-kit/
+package-lock.json
+static/
+data/
+.github/
+.all-contributorsrc
+README.md

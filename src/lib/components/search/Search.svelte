@@ -5,15 +5,13 @@
   import loadOptions from "./requestAddress.js";
   import { newBounds, lang } from "$lib/stores.js";
 
-  let noOptionsMessage = "Keine Ergebnisse";
-
   let selectedSearchResult;
 
-  function handleSelect(event) {
-    const placeCoordinates = [event.detail.lon, event.detail.lat];
+  function handleSelect(place) {
+    const placeCoordinates = [place.lon, place.lat];
     $newBounds = placeCoordinates;
 
-    selectedSearchResult = JSON.parse(JSON.stringify(event.detail));
+    selectedSearchResult = place;
   }
 
   function handelClear() {
@@ -23,14 +21,12 @@
 
 <div class="mb-5 pt-5">
   <Select
-    {noOptionsMessage}
     {loadOptions}
-    loadOptionsInterval={1500}
     placeholder={$lang === "de"
       ? "nach einem Ort suchen"
       : "search for a place"}
-    on:select={handleSelect}
-    on:clear={handelClear}
+    onselect={handleSelect}
+    onclear={handelClear}
     label="display_name"
     value={selectedSearchResult}
   />

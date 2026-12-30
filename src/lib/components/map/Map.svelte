@@ -1,6 +1,7 @@
 <script>
   import "maplibre-gl/dist/maplibre-gl.css";
-  import maplibregl from "maplibre-gl";
+  import * as maplibregl from "maplibre-gl";
+  import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
   import { onMount } from "svelte";
   import mapStyle from "./mapStyle.js";
   import MapKey from "$lib/components/map/MapKey.svelte";
@@ -25,6 +26,8 @@
     newBounds,
     isMobile,
   } from "$lib/stores.js";
+
+  maplibregl.setWorkerUrl(workerUrl);
 
   let map;
   let basemapIsShow = false;
